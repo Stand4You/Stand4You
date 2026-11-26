@@ -1498,7 +1498,7 @@ function togPSLine(f,v){st[f]=!!v;scheduleSave();const el=document.querySelector
 function uPSMt(f,v){st[f]=v;scheduleSave();}
 function uPSDesc(f,v){st[f]=v;scheduleSave();}
 function togRM(v){st.remontage=!!v;render();scheduleSave();}
-function togRMLine(f,v){st[f]=!!v;scheduleSave();const el=document.querySelector('.rm-section');if(el)render();}
+function togRMLine(f,v){st[f]=!!v;if(v){const descF=f.replace(/N(\d)$/,'N$1Desc');if(!st[descF])st[descF]=t('rmDesc');}scheduleSave();const el=document.querySelector('.rm-section');if(el)render();}
 function uRMMt(f,v){st[f]=v;scheduleSave();}
 function uRMDesc(f,v){st[f]=v;scheduleSave();}
 function uAcp(v){st.acp=v;updT();}
